@@ -263,27 +263,6 @@
     .hero-dot.active { background: var(--white); width: 24px; border-radius: 4px; }
     @media(max-width:640px){ .hero{ height: 65vh; min-height:400px; } }
 
-    /* ===== STATS STRIP ===== */
-    .stats-strip {
-      background: var(--green-dark);
-      padding: 28px 40px;
-      display: flex;
-      justify-content: center;
-      gap: 60px;
-      flex-wrap: wrap;
-    }
-    .stat-item { text-align: center; color: var(--white); }
-    .stat-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.4rem;
-      font-weight: 900;
-      color: var(--gold);
-      display: block;
-      line-height: 1;
-    }
-    .stat-lbl { font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; margin-top: 4px; }
-    @media(max-width:640px){ .stats-strip{ gap:32px; padding:24px 20px; } .stat-num{font-size:1.8rem;} }
-
     /* ===== SECTION COMMON ===== */
     .section { padding: 96px 24px; }
     .section-inner { max-width: 1200px; margin: 0 auto; }
@@ -782,14 +761,6 @@
     <button class="hero-dot" role="tab" aria-label="Slide 4"></button>
   </div>
 </section>
-
-<!-- ===== STATS STRIP ===== -->
-<div class="stats-strip" data-reveal>
-  <div class="stat-item"><span class="stat-num" data-count="1220">0</span><span class="stat-lbl">Lives Touched</span></div>
-  <div class="stat-item"><span class="stat-num" data-count="36">0</span><span class="stat-lbl">Outreach Events</span></div>
-  <div class="stat-item"><span class="stat-num" data-count="7">0</span><span class="stat-lbl">Core Programs</span></div>
-  <div class="stat-item"><span class="stat-num" data-count="5">0</span><span class="stat-lbl">Districts Reached</span></div>
-</div>
 
 <!-- ===== ABOUT US ===== -->
 <section class="section" id="about">
@@ -1418,26 +1389,6 @@ WLRU's charity visit to Future Faces Uganda Children's Home brought support, enc
     });
   }, { threshold: 0.12 });
   revealEls.forEach(el => revealObs.observe(el));
-
-  /* ── COUNT UP ANIMATION ── */
-  const countEls = document.querySelectorAll('[data-count]');
-  const countObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        const target = +e.target.dataset.count;
-        const suffix = target >= 1000 ? '+' : target > 10 ? '+' : '';
-        let count = 0;
-        const step = Math.ceil(target / 60);
-        const interval = setInterval(() => {
-          count = Math.min(count + step, target);
-          e.target.textContent = count.toLocaleString() + suffix;
-          if (count >= target) clearInterval(interval);
-        }, 25);
-        countObs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.5 });
-  countEls.forEach(el => countObs.observe(el));
 
   /* ── BACK TO TOP ── */
   const backTop = document.getElementById('backTop');
