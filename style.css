@@ -245,27 +245,6 @@ a { text-decoration: none; color: inherit; }
 .hero-dot.active { background: var(--white); width: 24px; border-radius: 4px; }
 @media(max-width:640px){ .hero{ height: 65vh; min-height:400px; } }
 
-/* ===== STATS STRIP ===== */
-.stats-strip {
-  background: var(--green-dark);
-  padding: 28px 40px;
-  display: flex;
-  justify-content: center;
-  gap: 60px;
-  flex-wrap: wrap;
-}
-.stat-item { text-align: center; color: var(--white); }
-.stat-num {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.4rem;
-  font-weight: 900;
-  color: var(--gold);
-  display: block;
-  line-height: 1;
-}
-.stat-lbl { font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; margin-top: 4px; }
-@media(max-width:640px){ .stats-strip{ gap:32px; padding:24px 20px; } .stat-num{font-size:1.8rem;} }
-
 /* ===== SECTION COMMON ===== */
 .section { padding: 96px 24px; }
 .section-inner { max-width: 1200px; margin: 0 auto; }
