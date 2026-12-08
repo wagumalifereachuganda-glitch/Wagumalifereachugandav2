@@ -78,49 +78,6 @@ if (heroPrevBtn && heroNextBtn) {
   heroInterval = setInterval(nextHeroSlide, 5000);
 }
 
-/* ===== STATISTICS COUNTER ANIMATION ===== */
-// Function to animate numbers when stats section comes into view
-function animateCounter() {
-  const statNums = document.querySelectorAll('.stat-num');
-  statNums.forEach(num => {
-    const target = parseInt(num.dataset.count);
-    const duration = 2000; // Animation duration in milliseconds
-    const start = 0;
-    const increment = target / (duration / 16); // Calculate increment per frame
-    let current = start;
-
-    // Animation function using requestAnimationFrame
-    const update = () => {
-      current += increment;
-      if (current >= target) {
-        // Stop at target value
-        num.textContent = target.toLocaleString();
-      } else {
-        // Update display with current value
-        num.textContent = Math.floor(current).toLocaleString();
-        // Continue animation
-        requestAnimationFrame(update);
-      }
-    };
-    update();
-  });
-}
-
-// Intersection Observer to trigger counter when stats section is visible
-const statsStrip = document.querySelector('.stats-strip');
-if (statsStrip) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCounter();
-        // Unobserve after animation starts
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-  observer.observe(statsStrip);
-}
-
 /* ===== READ MORE FUNCTIONALITY ===== */
 // Get read more button and hidden content
 const readMoreBtn = document.getElementById('readMoreBtn');
