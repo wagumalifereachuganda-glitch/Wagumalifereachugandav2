@@ -332,9 +332,70 @@ a { text-decoration: none; color: inherit; }
   font-size: 0.9rem; font-weight: 500; color: var(--green-dark);
 }
 .about-feat i { color: var(--green); font-size: 1.1rem; }
+.purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 64px;
+}
+.purpose-card {
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--green);
+  border-radius: var(--radius);
+  padding: 30px 24px;
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.purpose-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-top-color: var(--gold);
+}
+.purpose-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--white);
+  background: var(--green);
+  font-size: 1.15rem;
+  box-shadow: 0 8px 20px rgba(15,123,63,0.18);
+}
+.purpose-icon-mission { background: var(--red); box-shadow: 0 8px 20px rgba(198,40,40,0.16); }
+.purpose-icon-motto { background: var(--gold); box-shadow: 0 8px 20px rgba(232,160,32,0.18); }
+.purpose-icon-theme { background: #1565c0; box-shadow: 0 8px 20px rgba(21,101,192,0.16); }
+.purpose-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+.purpose-card p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+.purpose-card .purpose-highlight {
+  color: var(--green-dark);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
 @media(max-width:900px){
   .about-grid{grid-template-columns:1fr; gap:40px;}
   .about-img-stack{height:280px;}
+  .purpose-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:580px){
+  .purpose-grid{grid-template-columns:1fr; margin-top:48px;}
+  .purpose-card{padding:26px 22px;}
 }
 
 /* ===== CAUSES ===== */
