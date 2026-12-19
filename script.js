@@ -1,3 +1,4 @@
+(function () {
 /* ===== HAMBURGER MENU FUNCTIONALITY ===== */
 // Get hamburger button and navigation links from DOM
 const hamburgerBtn = document.getElementById('hamburgerBtn');
@@ -203,3 +204,4 @@ if (contactForm) {
     // This is handled automatically by the form action attribute
   });
 }
+})();
