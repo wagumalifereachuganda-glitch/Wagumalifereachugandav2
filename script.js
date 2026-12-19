@@ -99,6 +99,18 @@ if (readMoreBtn) {
   });
 }
 
+/* ===== PURPOSE CARD READ MORE ===== */
+document.querySelectorAll('.purpose-card-mission').forEach(card => {
+  const button = card.querySelector('.purpose-read-more');
+  if (!button) return;
+
+  button.addEventListener('click', () => {
+    const isExpanded = card.classList.toggle('is-expanded');
+    button.textContent = isExpanded ? 'Read less' : 'Read more';
+    button.setAttribute('aria-expanded', String(isExpanded));
+  });
+});
+
 /* ===== SCROLL REVEAL ANIMATIONS ===== */
 // Get all elements that should reveal on scroll
 const revealElements = document.querySelectorAll('[data-reveal]');
