@@ -337,39 +337,34 @@ a { text-decoration: none; color: inherit; }
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
   margin-top: 64px;
+  align-items: stretch;
 }
 .purpose-card {
   min-width: 0;
   background: var(--white);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--green);
-  border-radius: var(--radius);
-  padding: 30px 24px;
-  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(31,41,55,0.14);
+  border-radius: 3px;
+  padding: 34px 28px;
   text-align: left;
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-}
-.purpose-card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
-  border-top-color: var(--gold);
+  display: flex;
+  flex-direction: column;
 }
 .purpose-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
-  color: var(--white);
-  background: var(--green);
-  font-size: 1.15rem;
-  box-shadow: 0 8px 20px rgba(15,123,63,0.18);
+  margin-bottom: 24px;
+  color: var(--green);
+  background: transparent;
+  border: 1px solid rgba(15,123,63,0.32);
+  font-size: 1.05rem;
 }
-.purpose-icon-mission { background: var(--red); box-shadow: 0 8px 20px rgba(198,40,40,0.16); }
-.purpose-icon-motto { background: var(--gold); box-shadow: 0 8px 20px rgba(232,160,32,0.18); }
-.purpose-icon-theme { background: #1565c0; box-shadow: 0 8px 20px rgba(21,101,192,0.16); }
+.purpose-icon-mission,
+.purpose-icon-motto,
+.purpose-icon-theme { background: transparent; }
 .purpose-card h3 {
   font-family: 'Playfair Display', serif;
   font-size: 1.35rem;
@@ -380,6 +375,32 @@ a { text-decoration: none; color: inherit; }
   color: var(--text-muted);
   font-size: 0.92rem;
   line-height: 1.75;
+}
+.purpose-copy-mission {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+.purpose-card-mission.is-expanded .purpose-copy-mission {
+  display: block;
+  overflow: visible;
+}
+.purpose-read-more {
+  align-self: flex-start;
+  margin-top: 14px;
+  padding: 0 0 3px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: var(--green-dark);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 .purpose-card .purpose-highlight {
   color: var(--green-dark);
